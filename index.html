@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>매일 다듬다 365 · by Mingi Labs</title>
+  <!-- Pretendard / Noto Sans KR via Google Fonts / jsDelivr with crisp system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBFBF8;
+      --surface: #FFFFFF;
+      --surface-soft: #F5F3EE;
+      --border: #E5E2DC;
+      --border-strong: #D3CEC5;
+      --ink: #1F2421;
+      --ink-muted: #5F6661;
+      --ink-subtle: #8C928D;
+      --indigo: #2F4858;
+      --indigo-hover: #233744;
+      --indigo-soft: #EDF2F4;
+      --indigo-border: #C7D4DB;
+      --terra: #C26D4A;
+      --terra-soft: #FBF0EC;
+      --terra-border: #E8C5B6;
+      --sage: #2D6A4F;
+      --sage-soft: #EDF6F1;
+      --sage-border: #C2DFCE;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 8px 24px -16px rgba(31, 36, 33, 0.09);
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--indigo);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 251, 248, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-align: left;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      font-weight: 500;
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill.accent {
+      background: var(--indigo-soft);
+      border-color: var(--indigo-border);
+      color: var(--indigo);
+    }
+
+    .pill.streak {
+      background: var(--terra-soft);
+      border-color: var(--terra-border);
+      color: var(--terra);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+
+    /* Tabs */
+    .tab-nav {
+      display: flex;
+      gap: 22px;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 10px 2px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      color: var(--indigo);
+      font-weight: 700;
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--indigo);
+      border-radius: 2px;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 26px 0 56px;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 200ms ease-out;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Progress bar & dots */
+    .session-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .session-meta strong {
+      color: var(--ink);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .mode-switch button {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 4px 9px;
+      border-radius: 6px;
+      transition: all var(--transition);
+    }
+
+    .mode-switch button.active {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--indigo);
+      border-radius: 999px;
+      transition: width 260ms ease;
+    }
+
+    .dot-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: all var(--transition);
+    }
+
+    .dot-btn.done {
+      background: var(--indigo);
+    }
+
+    .dot-btn.current {
+      width: 26px;
+      background: var(--indigo);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 26px 26px 22px;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 20px 18px 18px;
+      }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .id-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .star-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      color: var(--ink-subtle);
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .star-btn:hover {
+      background: var(--terra-soft);
+      color: var(--terra);
+    }
+
+    .star-btn.active {
+      background: var(--terra-soft);
+      border-color: var(--terra-border);
+      color: var(--terra);
+    }
+
+    /* Before / After boxes */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .compare-grid.side-by-side {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 640px) {
+      .compare-grid.side-by-side {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sentence-box {
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .sentence-box.before {
+      border-color: var(--terra-border);
+      background: #FFFCFA;
+    }
+
+    .sentence-box.after {
+      border-color: var(--sage-border);
+      background: #FAFCFB;
+      animation: fadeIn 200ms ease-out;
+    }
+
+    .box-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .sentence-box.before .box-label {
+      color: var(--terra);
+    }
+
+    .sentence-box.after .box-label {
+      color: var(--sage);
+    }
+
+    .sentence-text {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.6;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+      color: var(--ink);
+    }
+
+    mark.hl-before {
+      background: var(--terra-soft);
+      color: #9A4A2B;
+      padding: 1px 4px;
+      border-radius: 5px;
+      text-decoration: underline;
+      text-decoration-color: rgba(194, 109, 74, 0.55);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+    }
+
+    mark.hl-after {
+      background: var(--sage-soft);
+      color: var(--sage);
+      padding: 1px 4px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .reveal-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--indigo);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .reveal-btn:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    /* Explanation block */
+    .explain-block {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      animation: fadeIn 220ms ease-out;
+    }
+
+    .explain-rule {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .explain-reason {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .explain-tip {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(47, 72, 88, 0.14);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    /* Memo */
+    .memo-wrap {
+      margin-top: 18px;
+    }
+
+    .memo-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .memo-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      transition: all var(--transition);
+    }
+
+    .memo-input:focus {
+      outline: none;
+      border-color: var(--indigo);
+      background: var(--surface);
+    }
+
+    /* Action Bar */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .btn-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+
+    .btn-text:hover:not(:disabled) {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .btn-text:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--indigo-hover);
+    }
+
+    .btn-primary.done {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    /* Completion card */
+    .complete-card {
+      text-align: center;
+      padding: 34px 24px 28px;
+    }
+
+    .complete-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .complete-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .complete-sub {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .summary-list {
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .summary-row {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .summary-row:last-child {
+      border-bottom: 0;
+    }
+
+    .summary-rule {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 2px;
+    }
+
+    .summary-pair {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .complete-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Quiz */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-prompt {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .quiz-sub {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      transition: all var(--transition);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--surface);
+    }
+
+    .quiz-opt.correct {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: #9A4A2B;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .quiz-feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .quiz-feedback-head.ok { color: var(--sage); }
+    .quiz-feedback-head.no { color: var(--terra); }
+
+    /* Archive */
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 14px;
+      margin-bottom: 12px;
+      transition: border-color var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--indigo);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .filter-pill.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .filter-pill.status.active {
+      background: var(--terra);
+      border-color: var(--terra);
+    }
+
+    .archive-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .archive-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .archive-card.learned {
+      border-color: var(--indigo-border);
+    }
+
+    .archive-head {
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .archive-head:hover {
+      background: #FCFBF8;
+    }
+
+    .archive-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .archive-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .archive-preview {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .archive-arrow {
+      color: var(--ink-subtle);
+      margin: 0 5px;
+      font-weight: 600;
+    }
+
+    .archive-before {
+      color: var(--terra);
+      text-decoration: line-through;
+      text-decoration-color: rgba(194, 109, 74, 0.5);
+    }
+
+    .archive-after {
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .archive-rule-line {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .archive-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .mini-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .archive-body {
+      display: none;
+      padding: 14px 16px 16px;
+      border-top: 1px dashed var(--border);
+      background: var(--bg);
+    }
+
+    .archive-body.open {
+      display: block;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(31, 36, 33, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 370px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 20px 48px -16px rgba(31, 36, 33, 0.22);
+      animation: fadeIn 180ms ease-out;
+    }
+
+    .modal-title {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--ink-subtle);
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .btn-danger {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--terra-border);
+      color: var(--terra);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+
+    .btn-danger:hover {
+      background: var(--terra-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <button class="brand" id="brand-btn" aria-label="오늘의 3문장으로 이동">
+          <h1 class="brand-title">매일 다듬다 365</h1>
+          <p class="brand-sub">by Mingi Labs · 하루 3문장 우리말 다듬기</p>
+        </button>
+        <div class="header-pills">
+          <span class="pill streak" id="header-streak">연속 0일</span>
+          <span class="pill accent" id="header-progress">0 / 90</span>
+          <button class="icon-btn" id="open-settings-btn" aria-label="설정 열기">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav class="tab-nav" aria-label="메뉴">
+        <button class="tab-btn active" data-tab="today">오늘의 3문장</button>
+        <button class="tab-btn" data-tab="quiz">10초 퀴즈</button>
+        <button class="tab-btn" data-tab="archive">전체 사전</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <!-- Tab 1: 오늘의 3문장 -->
+    <section id="panel-today" class="panel active"></section>
+
+    <!-- Tab 2: 10초 퀴즈 -->
+    <section id="panel-quiz" class="panel"></section>
+
+    <!-- Tab 3: 전체 사전 -->
+    <section id="panel-archive" class="panel">
+      <input
+        type="search"
+        id="archive-search"
+        class="search-input"
+        placeholder="문장, 규칙, 설명, 번호(#01)로 검색"
+        aria-label="전체 사전 검색"
+      />
+      <div id="archive-cat-filters" class="filter-row" aria-label="카테고리 필터"></div>
+      <div id="archive-status-filters" class="filter-row" aria-label="상태 필터"></div>
+      <div id="archive-list"></div>
+      <div id="archive-pagination" class="pagination"></div>
+    </section>
+  </main>
+
+  <footer id="app-footer">매일 다듬다 365 · by Mingi Labs</footer>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal">
+      <h2 class="modal-title" id="settings-title">학습 설정</h2>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">연속 학습일</div>
+          <div class="stat-value" id="modal-streak">0일</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">퀴즈 정답률</div>
+          <div class="stat-value" id="modal-quiz-acc">0%</div>
+        </div>
+      </div>
+      <p id="modal-date-info" style="margin:0 0 14px; font-size:12px; color:var(--ink-subtle);"></p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-outline" id="btn-next-day">내일로 이동 (테스트용)</button>
+        <button class="btn-danger" id="btn-reset-open">전체 기록 초기화</button>
+        <button class="btn-text" id="btn-settings-close" style="width:100%;">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal">
+      <h2 class="modal-title" id="reset-title">전체 기록을 초기화할까요?</h2>
+      <p style="margin:0 0 18px; font-size:13px; color:var(--ink-muted); line-height:1.6;">
+        학습 완료 내역, 북마크, 나만의 메모, 연속 학습일, 퀴즈 기록이 모두 삭제되며 복구할 수 없습니다.
+      </p>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-outline" id="btn-reset-cancel" style="flex:1;">취소</button>
+        <button class="btn-primary" id="btn-reset-confirm" style="flex:1; background:var(--terra);">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================
+     * 1. Curated Dataset (90 Authentic Items · 15 per Category)
+     * ========================================================= */
+    const CATEGORIES = [
+      '번역투 탈출',
+      '중복 표현',
+      '외래어 순화',
+      '비즈니스·공문서',
+      '어휘 뉘앙스',
+      '존댓말·호칭'
+    ];
+
+    const DATASET = [
+      /* ── 번역투 탈출 (1~15) ── */
+      {
+        id: 1,
+        category: '번역투 탈출',
+        before: '그 문제에 대하여 깊게 생각해 보았습니다.',
+        beforeHighlight: '에 대하여',
+        after: '그 문제를 깊게 생각해 보았습니다.',
+        afterHighlight: '문제를',
+        rule: '불필요한 「~에 대하여」 덜어내기',
+        reason: '영어 「about / regarding」의 번역투로 문장이 길어집니다. 한국어는 목적격 조사 「을/를」만으로 충분합니다.',
+        tip: '「환경에 대하여 관심」 → 「환경에 대한 관심」 또는 「환경 관심」처럼 줄여 보세요.'
+      },
+      {
+        id: 2,
+        category: '번역투 탈출',
+        before: '내일 오전까지 자료를 전달하는 것이 가능합니다.',
+        beforeHighlight: '전달하는 것이 가능합니다',
+        after: '내일 오전까지 자료를 전달할 수 있습니다.',
+        afterHighlight: '전달할 수 있습니다',
+        rule: '「~하는 것이 가능하다」 → 「~할 수 있다」',
+        reason: '영어 「be possible to」를 직역한 표현입니다. 「-ㄹ 수 있다」로 쓰면 훨씬 간결하고 자연스럽습니다.',
+        tip: '「참석이 가능하다」 → 「참석할 수 있다」'
+      },
+      {
+        id: 3,
+        category: '번역투 탈출',
+        before: '이 보고서는 신입 사원에 의해 작성되었습니다.',
+        beforeHighlight: '에 의해 작성되었습니다',
+        after: '이 보고서는 신입 사원이 작성했습니다.',
+        afterHighlight: '신입 사원이 작성했습니다',
+        rule: '피동 번역투 「~에 의해」 능동으로 바꾸기',
+        reason: '영어 수동태 「by」의 영향으로 어색해진 문장입니다. 주체를 살려 능동문으로 쓰면 책임과 뜻이 또렷합니다.',
+        tip: '법령·객관 기록이 아니면 능동문이 읽기 훨씬 편합니다.'
+      },
+      {
+        id: 4,
+        category: '번역투 탈출',
+        before: '비가 오는 경우 행사가 취소됩니다.',
+        beforeHighlight: '오는 경우',
+        after: '비가 오면 행사가 취소됩니다.',
+        afterHighlight: '오면',
+        rule: '「~의 경우」 → 「~면 / ~때」',
+        reason: '「in case of」의 번역투가 잦은 자리입니다. 단순 조건이라면 연결 어미 「-면」 하나로 매끄럽게 이어집니다.',
+        tip: '「저의 경우는 다릅니다」 → 「저는 다릅니다」'
+      },
+      {
+        id: 5,
+        category: '번역투 탈출',
+        before: '그녀는 뚜렷한 목표를 가지고 있습니다.',
+        beforeHighlight: '가지고 있습니다',
+        after: '그녀에게는 뚜렷한 목표가 있습니다.',
+        afterHighlight: '목표가 있습니다',
+        rule: '추상 명사 + 「가지다」 피하기',
+        reason: '영어 동사 「have」의 직역입니다. 한국어에서는 「있다」, 「품다」, 「지니다」가 훨씬 자연스럽습니다.',
+        tip: '「관심을 가지다」 → 「관심이 있다 / 관심을 두다」'
+      },
+      {
+        id: 6,
+        category: '번역투 탈출',
+        before: '많은 수의 사람들이 광장에 모였습니다.',
+        beforeHighlight: '많은 수의 사람들이',
+        after: '많은 사람이 광장에 모였습니다.',
+        afterHighlight: '많은 사람이',
+        rule: '「많은 수의」·복수 접미사 「-들」 줄이기',
+        reason: '「a large number of people」 번역투입니다. 「많은」 자체가 수량을 나타내므로 「수의」와 「-들」을 빼는 것이 깔끔합니다.',
+        tip: '「모든 학생들은」 → 「모든 학생은」'
+      },
+      {
+        id: 7,
+        category: '번역투 탈출',
+        before: '오랜만에 친구로부터 연락을 받았습니다.',
+        beforeHighlight: '친구로부터',
+        after: '오랜만에 친구에게 연락을 받았습니다.',
+        afterHighlight: '친구에게',
+        rule: '사람 대상 「~로부터」 → 「~에게 / ~한테」',
+        reason: '영어 「from」의 번역투입니다. 출처가 기관이나 장소가 아니라 사람이라면 「에게 / 한테」가 자연스럽습니다.',
+        tip: '「부모님으로부터 배웠다」 → 「부모님께 배웠다」'
+      },
+      {
+        id: 8,
+        category: '번역투 탈출',
+        before: '이번 일은 나에게 있어 매우 중요합니다.',
+        beforeHighlight: '나에게 있어',
+        after: '이번 일은 제게 매우 중요합니다.',
+        afterHighlight: '제게',
+        rule: '불필요한 「~에 있어(서)」 덜어내기',
+        reason: '「for me / in terms of」를 옮긴 일본어·영어식 표현입니다. 「-에게」나 「-에」로 줄여도 뜻이 온전히 전달됩니다.',
+        tip: '「성공에 있어서 중요한 것」 → 「성공에 중요한 것」'
+      },
+      {
+        id: 9,
+        category: '번역투 탈출',
+        before: '이 일은 나의 힘만으로는 부족합니다.',
+        beforeHighlight: '나의 힘만으로는',
+        after: '이 일은 제 힘만으로는 부족합니다.',
+        afterHighlight: '제',
+        rule: '관형격 조사 「의」 남발 줄이기',
+        reason: '영어 「my / of」를 그대로 옮기면 「의」가 겹쳐 문장이 무거워집니다. 「제」, 「내」로 줄이거나 아예 생략하세요.',
+        tip: '「우리의 회사의 미래」 → 「우리 회사 미래」'
+      },
+      {
+        id: 10,
+        category: '번역투 탈출',
+        before: '좋은 결과를 만들기 위해 최선을 다하겠습니다.',
+        beforeHighlight: '만들기 위해',
+        after: '좋은 결과를 내기 위해 최선을 다하겠습니다.',
+        afterHighlight: '내기 위해',
+        rule: '만능 동사 「만들다(make)」 구체화하기',
+        reason: '「make a result」의 직역입니다. 결과는 「내다·거두다」, 결정은 「내리다」, 계획은 「세우다」처럼 어울리는 동사를 쓰세요.',
+        tip: '「기회를 만들다」 → 「기회를 마련하다」'
+      },
+      {
+        id: 11,
+        category: '번역투 탈출',
+        before: '그는 매우 빠른 속도로 일을 처리했습니다.',
+        beforeHighlight: '매우 빠른 속도로',
+        after: '그는 아주 빠르게 일을 처리했습니다.',
+        afterHighlight: '아주 빠르게',
+        rule: '명사형 전치사구 → 부사어로 풀기',
+        reason: '「at a very fast speed」를 직역해 쓸데없이 길어진 표현입니다. 부사로 바꾸면 문장에 탄력이 생깁니다.',
+        tip: '「높은 확률로」 → 「높은 확률로 / 아마도」'
+      },
+      {
+        id: 12,
+        category: '번역투 탈출',
+        before: '이 규칙은 모든 팀원들에게 적용되어집니다.',
+        beforeHighlight: '적용되어집니다',
+        after: '이 규칙은 모든 팀원에게 적용됩니다.',
+        afterHighlight: '적용됩니다',
+        rule: '이중 피동 「~되어지다」 바로잡기',
+        reason: '「되다」와 「-어지다」가 겹친 잘못된 피동 표현입니다. 「적용되다」 하나로 충분합니다.',
+        tip: '「생각되어지다」 → 「생각되다 / 생각하다」'
+      },
+      {
+        id: 13,
+        category: '번역투 탈출',
+        before: '그녀는 나에게 도움을 요청했다.',
+        beforeHighlight: '그녀는 나에게',
+        after: '그분은 제게 도움을 청했다.',
+        afterHighlight: '제게 도움을 청했다',
+        rule: '「요청하다」·대명사 번역투 다듬기',
+        reason: '일상 글에서 「그·그녀」를 남발하면 번역 소설처럼 느껴집니다. 이름이나 호칭으로 받고 「도움을 청하다」처럼 풀어 보세요.',
+        tip: '문맥상 주어가 분명하면 아예 생략해도 자연스럽습니다.'
+      },
+      {
+        id: 14,
+        category: '번역투 탈출',
+        before: '건강을 유지하는 데 있어 수면이 핵심이다.',
+        beforeHighlight: '유지하는 데 있어',
+        after: '건강을 지키려면 수면이 핵심이다.',
+        afterHighlight: '지키려면',
+        rule: '한자어 + 「~하는 데 있어」 쉽게 풀기',
+        reason: '명사형 어미 뒤에 「있어」를 붙이는 습관만 고쳐도 글이 절반은 부드러워집니다.',
+        tip: '「이해하는 데 있어」 → 「이해하는 데」'
+      },
+      {
+        id: 15,
+        category: '번역투 탈출',
+        before: '그것은 나에게 큰 의미가 있다고 생각된다.',
+        beforeHighlight: '생각된다',
+        after: '그것은 제게 큰 의미가 있다고 생각한다.',
+        afterHighlight: '생각한다',
+        rule: '주관적 판단에 피동 「생각된다」 쓰지 않기',
+        reason: '자기 의견을 말하면서 「~라고 생각된다」로 쓰면 책임을 피하는 번역투가 됩니다. 능동형으로 단단하게 맺으세요.',
+        tip: '「필요하다고 보여집니다」 → 「필요하다고 봅니다」'
+      },
+
+      /* ── 중복 표현 (16~30) ── */
+      {
+        id: 16,
+        category: '중복 표현',
+        before: '역전앞에서 오후 두 시에 만나자.',
+        beforeHighlight: '역전앞',
+        after: '역 앞에서 오후 두 시에 만나자.',
+        afterHighlight: '역 앞',
+        rule: '「역전(驛前)」과 「앞」의 의미 중복',
+        reason: '한자어 「전(前)」 자체가 「앞」이라는 뜻입니다. 「역 앞」 또는 「역전」 중 하나만 쓰세요.',
+        tip: '「처갓집(처가+집)」, 「초가집」도 같은 원리로 줄일 수 있습니다.'
+      },
+      {
+        id: 17,
+        category: '중복 표현',
+        before: '참석자의 과반수 이상이 찬성했습니다.',
+        beforeHighlight: '과반수 이상',
+        after: '참석자의 과반수가 찬성했습니다.',
+        afterHighlight: '과반수가',
+        rule: '「과반수(過半數)」에 「이상」은 중복',
+        reason: '「과반수」는 이미 절반이 넘는 수를 뜻합니다. 「이상」을 덧붙이면 뜻이 겹칩니다.',
+        tip: '절반을 포함해 그 위라면 「절반 이상」이라고 쓰세요.'
+      },
+      {
+        id: 18,
+        category: '중복 표현',
+        before: '주말 식당은 미리 예약해야 합니다.',
+        beforeHighlight: '미리 예약',
+        after: '주말 식당은 예약해야 합니다.',
+        afterHighlight: '예약해야',
+        rule: '「예약(豫約)」의 「예(豫)」는 이미 「미리」',
+        reason: '약속을 미리 잡아 두는 것이 예약입니다. 「미리」를 빼도 뜻이 정확합니다.',
+        tip: '「미리 예습하다」, 「미리 예고하다」도 같은 중복입니다.'
+      },
+      {
+        id: 19,
+        category: '중복 표현',
+        before: '이것이 지금 고를 수 있는 가장 최선의 방법입니다.',
+        beforeHighlight: '가장 최선의',
+        after: '이것이 지금 고를 수 있는 최선의 방법입니다.',
+        afterHighlight: '최선의',
+        rule: '「최선(最善)」에 「가장」은 중복',
+        reason: '한자 「최(最)」가 이미 「가장」을 뜻합니다. 「가장 좋은」 또는 「최선의」로 정리하세요.',
+        tip: '「가장 최고」 → 「최고」, 「가장 최소」 → 「최소」'
+      },
+      {
+        id: 20,
+        category: '중복 표현',
+        before: '제출 전에 오탈자를 다시 재확인해 주세요.',
+        beforeHighlight: '다시 재확인',
+        after: '제출 전에 오탈자를 재확인해 주세요.',
+        afterHighlight: '재확인해',
+        rule: '「재확인(再確認)」의 「재(再)」는 이미 「다시」',
+        reason: '「다시」와 접두사 「재-」가 겹칩니다. 「다시 확인해 주세요」도 좋습니다.',
+        tip: '「다시 재방송」, 「다시 재도전」도 한 번만 쓰세요.'
+      },
+      {
+        id: 21,
+        category: '중복 표현',
+        before: '주민들의 오랜 숙원 사업이 마침내 해결되었습니다.',
+        beforeHighlight: '오랜 숙원',
+        after: '주민들의 숙원 사업이 마침내 해결되었습니다.',
+        afterHighlight: '숙원',
+        rule: '「숙원(宿願)」에 이미 「오래된」 뜻이 포함',
+        reason: '「숙(宿)」은 오래 묵었다는 뜻입니다. 「오랜 바람」 또는 「숙원」으로 깔끔하게 줄이세요.',
+        tip: '「오랜 지기(知己)」는 자연스럽지만 「오랜 숙원」은 겹칩니다.'
+      },
+      {
+        id: 22,
+        category: '중복 표현',
+        before: '은퇴 후 남은 여생을 시골에서 보내고 싶습니다.',
+        beforeHighlight: '남은 여생',
+        after: '은퇴 후 여생을 시골에서 보내고 싶습니다.',
+        afterHighlight: '여생을',
+        rule: '「여생(餘生)」 자체가 「남은 생」',
+        reason: '「여(餘)」에 이미 「남은」이라는 뜻이 들어 있습니다.',
+        tip: '「남은 생을」처럼 고유어로 풀어도 따뜻합니다.'
+      },
+      {
+        id: 23,
+        category: '중복 표현',
+        before: '오늘 저녁에 맛있는 족발 발 먹으러 갈까?',
+        beforeHighlight: '족발 발',
+        after: '오늘 저녁에 맛있는 족발 먹으러 갈까?',
+        afterHighlight: '족발',
+        rule: '「족발(足발)」은 이미 「돼지 발」',
+        reason: '한자 「족(足)」과 고유어 「발」이 합쳐져 굳어진 말에 「발」을 또 붙인 형태입니다.',
+        tip: '「피부 살결」처럼 한자어+고유어가 겹치는지 살펴보세요.'
+      },
+      {
+        id: 24,
+        category: '중복 표현',
+        before: '이번 건은 내부 안에서만 공유해 주세요.',
+        beforeHighlight: '내부 안에서만',
+        after: '이번 건은 내부에서만 공유해 주세요.',
+        afterHighlight: '내부에서만',
+        rule: '「내부(內部)」와 「안」의 의미 중복',
+        reason: '「내부」 자체가 안쪽을 가리킵니다. 「안에서만」이나 「내부에서만」 하나만 쓰면 됩니다.',
+        tip: '「외부 바깥」 → 「외부 / 바깥」'
+      },
+      {
+        id: 25,
+        category: '중복 표현',
+        before: '실내 안에서는 조용히 대화해 주세요.',
+        beforeHighlight: '실내 안에서는',
+        after: '실내에서는 조용히 대화해 주세요.',
+        afterHighlight: '실내에서는',
+        rule: '「실내(室內)」와 「안」은 같은 뜻',
+        reason: '「실내」는 방 안을 뜻하므로 「안」을 덧붙일 필요가 없습니다.',
+        tip: '「야외 밖에서」 → 「야외에서」'
+      },
+      {
+        id: 26,
+        category: '중복 표현',
+        before: '이 사안은 훗날 향후에 다시 논의하겠습니다.',
+        beforeHighlight: '훗날 향후에',
+        after: '이 사안은 향후에 다시 논의하겠습니다.',
+        afterHighlight: '향후에',
+        rule: '「훗날」과 「향후(向後)」의 중복',
+        reason: '두 단어 모두 「앞으로」를 뜻합니다. 말투에 맞춰 「추후에」 또는 「나중에」 하나로 통일하세요.',
+        tip: '「앞으로 향후 계획」 → 「향후 계획 / 앞으로의 계획」'
+      },
+      {
+        id: 27,
+        category: '중복 표현',
+        before: '어린 소녀가 길가에서 꽃을 바라보고 있었다.',
+        beforeHighlight: '어린 소녀가',
+        after: '소녀가 길가에서 꽃을 바라보고 있었다.',
+        afterHighlight: '소녀가',
+        rule: '「소녀·소년」에 이미 「어리다」가 담김',
+        reason: '아주 강조할 때가 아니면 「어린 소녀」는 뜻이 겹칩니다.',
+        tip: '「어린 유아」 → 「유아 / 어린아이」'
+      },
+      {
+        id: 28,
+        category: '중복 표현',
+        before: '마감일 전에 반드시 필히 제출해야 합니다.',
+        beforeHighlight: '반드시 필히',
+        after: '마감일 전에 반드시 제출해야 합니다.',
+        afterHighlight: '반드시',
+        rule: '「반드시」와 「필히(必히)」의 중복',
+        reason: '같은 뜻의 부사를 나란히 쓰면 오히려 문장이 투박해집니다.',
+        tip: '「꼭 반드시」도 둘 중 하나만 남기세요.'
+      },
+      {
+        id: 29,
+        category: '중복 표현',
+        before: '오늘 처음 초면이라 조금 낯설었습니다.',
+        beforeHighlight: '처음 초면이라',
+        after: '오늘 초면이라 조금 낯설었습니다.',
+        afterHighlight: '초면이라',
+        rule: '「초면(初面)」의 「초(初)」는 이미 「처음」',
+        reason: '「처음 만나다」 또는 「초면이다」 중 하나를 고르세요.',
+        tip: '「첫 초판」 → 「초판」'
+      },
+      {
+        id: 30,
+        category: '중복 표현',
+        before: '서둘러 11시 반 정오 무렵에 출발했습니다.',
+        beforeHighlight: '11시 반 정오',
+        after: '서둘러 낮 12시 정오 무렵에 출발했습니다.',
+        afterHighlight: '낮 12시 정오',
+        rule: '「정오(正午)」는 정확히 낮 12시',
+        reason: '「정오」는 낮 12시 정각을 뜻하므로 11시 반과는 맞지 않습니다. 시각을 정확히 맞춰 쓰세요.',
+        tip: '「오전 12시」는 헷갈리니 「정오 / 자정」으로 구분하면 명확합니다.'
+      },
+
+      /* ── 외래어 순화 (31~45) ── */
+      {
+        id: 31,
+        category: '외래어 순화',
+        before: '팀장님께 최종 시안 컨펌받았습니다.',
+        beforeHighlight: '컨펌받았습니다',
+        after: '팀장님께 최종 시안 확인을 받았습니다.',
+        afterHighlight: '확인을 받았습니다',
+        rule: '「컨펌(confirm)받다」 → 「확인받다 / 승인받다」',
+        reason: '사내에서는 통하더라도 외부 문서나 공식 보고에서는 「확인」, 「승인」이 신뢰감을 줍니다.',
+        tip: '윗사람의 최종 허락이라면 「승인받다」가 더 정확합니다.'
+      },
+      {
+        id: 32,
+        category: '외래어 순화',
+        before: '초안 보시고 오늘 중으로 피드백 주세요.',
+        beforeHighlight: '피드백 주세요',
+        after: '초안 보시고 오늘 중으로 의견 주세요.',
+        afterHighlight: '의견 주세요',
+        rule: '「피드백(feedback)」 → 「의견 / 답신」',
+        reason: '단순히 의견을 묻는 자리라면 우리말 「의견」, 「조언」, 「검토 결과」가 훨씬 부드럽습니다.',
+        tip: '「피드백 반영」 → 「의견 반영」'
+      },
+      {
+        id: 33,
+        category: '외래어 순화',
+        before: '내일 오전 회의 일정 다시 리마인드드립니다.',
+        beforeHighlight: '리마인드드립니다',
+        after: '내일 오전 회의 일정 다시 알려 드립니다.',
+        afterHighlight: '알려 드립니다',
+        rule: '「리마인드(remind)」 → 「다시 알리다 / 환기하다」',
+        reason: '「remind + 드리다」 혼종어 대신 「다시 알려 드립니다」가 간결하고 정중합니다.',
+        tip: '「마감 리마인드」 → 「마감 안내」'
+      },
+      {
+        id: 34,
+        category: '외래어 순화',
+        before: '양사 미팅 일정은 제가 어레인지하겠습니다.',
+        beforeHighlight: '어레인지하겠습니다',
+        after: '양사 회의 일정은 제가 조율하겠습니다.',
+        afterHighlight: '조율하겠습니다',
+        rule: '「어레인지(arrange)」 → 「조율하다 / 마련하다」',
+        reason: '일정은 「조율하다」, 자리는 「마련하다」로 쓰면 뜻이 훨씬 구체적입니다.',
+        tip: '「차량 어레인지」 → 「차량 배정」'
+      },
+      {
+        id: 35,
+        category: '외래어 순화',
+        before: '이 기획안을 조금 더 디벨롭해 봅시다.',
+        beforeHighlight: '디벨롭해',
+        after: '이 기획안을 조금 더 발전시켜 봅시다.',
+        afterHighlight: '발전시켜',
+        rule: '「디벨롭(develop)」 → 「발전시키다 / 다듬다」',
+        reason: '초안을 구체화할 때는 「다듬다·보완하다·구체화하다」가 상황에 딱 맞습니다.',
+        tip: '「아이디어 디벨롭」 → 「아이디어 구체화」'
+      },
+      {
+        id: 36,
+        category: '외래어 순화',
+        before: '배송 지연 관련해서 이슈가 생겼습니다.',
+        beforeHighlight: '이슈가',
+        after: '배송 지연과 관련해 문제가 생겼습니다.',
+        afterHighlight: '문제가',
+        rule: '「이슈(issue)」 → 「문제 / 안건 / 쟁점」',
+        reason: '「이슈」로 뭉뚱그리기보다 「문제·사고·안건·화제」 중 정확한 단어를 고르세요.',
+        tip: '회의 주제는 「안건」, 갈등은 「쟁점」으로 구분해 보세요.'
+      },
+      {
+        id: 37,
+        category: '외래어 순화',
+        before: '고객들의 니즈를 정확히 파악해야 합니다.',
+        beforeHighlight: '니즈를',
+        after: '고객의 요구를 정확히 파악해야 합니다.',
+        afterHighlight: '요구를',
+        rule: '「니즈(needs)」 → 「요구 / 수요 / 바람」',
+        reason: '시장 전체라면 「수요」, 소비자 개별 마음이라면 「요구·바람」이 자연스럽습니다.',
+        tip: '「고객 니즈 충족」 → 「고객 요구 충족」'
+      },
+      {
+        id: 38,
+        category: '외래어 순화',
+        before: '이번 주 금요일까지 자료 팔로업 부탁드립니다.',
+        beforeHighlight: '팔로업',
+        after: '이번 주 금요일까지 후속 확인 부탁드립니다.',
+        afterHighlight: '후속 확인',
+        rule: '「팔로업(follow-up)」 → 「후속 조치 / 점검」',
+        reason: '진행 상황을 챙긴다는 뜻이라면 「후속 확인·점검·챙기다」로 풀 수 있습니다.',
+        tip: '「고객 팔로업」 → 「고객 후속 관리」'
+      },
+      {
+        id: 39,
+        category: '외래어 순화',
+        before: '새 프로젝트는 다음 주 월요일에 킥오프합니다.',
+        beforeHighlight: '킥오프합니다',
+        after: '새 프로젝트는 다음 주 월요일에 시작합니다.',
+        afterHighlight: '시작합니다',
+        rule: '「킥오프(kick-off)」 → 「시작 / 착수 회의」',
+        reason: '공식 사업에서는 「착수 회의」나 「출범식」이 또렷하고 품격 있습니다.',
+        tip: '「킥오프 미팅」 → 「착수 회의」'
+      },
+      {
+        id: 40,
+        category: '외래어 순화',
+        before: '바쁘신 와중에 체크해 주셔서 감사합니다.',
+        beforeHighlight: '체크해',
+        after: '바쁘신 와중에 확인해 주셔서 감사합니다.',
+        afterHighlight: '확인해',
+        rule: '「체크(check)」 → 「확인 / 점검」',
+        reason: '일상 메일이나 보고서에서 「확인」만 써도 문장이 단정해집니다.',
+        tip: '「더블 체크」 → 「재확인 / 이중 점검」'
+      },
+      {
+        id: 41,
+        category: '외래어 순화',
+        before: '담당자끼리 내용을 미리 얼라인해야 합니다.',
+        beforeHighlight: '얼라인해야',
+        after: '담당자끼리 내용을 미리 맞춰야 합니다.',
+        afterHighlight: '맞춰야',
+        rule: '「얼라인(align)」 → 「맞추다 / 조율하다」',
+        reason: '서로 기준과 방향을 통일한다는 뜻이므로 「맞추다·일치시키다」가 훨씬 쉽습니다.',
+        tip: '「팀 간 얼라인」 → 「팀 간 의견 조율」'
+      },
+      {
+        id: 42,
+        category: '외래어 순화',
+        before: '지금은 예산이 부족해서 스킵하고 넘어가겠습니다.',
+        beforeHighlight: '스킵하고',
+        after: '지금은 예산이 부족해서 건너뛰고 넘어가겠습니다.',
+        afterHighlight: '건너뛰고',
+        rule: '「스킵(skip)」 → 「건너뛰다 / 생략하다」',
+        reason: '「건너뛰다」나 「생략하다」는 남녀노소 누구나 바로 이해하는 말입니다.',
+        tip: '「절차 스킵」 → 「절차 생략」'
+      },
+      {
+        id: 43,
+        category: '외래어 순화',
+        before: '내일 오전 회의는 간단히 브리핑만 하겠습니다.',
+        beforeHighlight: '브리핑만',
+        after: '내일 오전 회의는 간단히 요약 보고만 하겠습니다.',
+        afterHighlight: '요약 보고만',
+        rule: '「브리핑(briefing)」 → 「요약 보고 / 설명」',
+        reason: '핵심만 전하는 보고라면 「요약 보고」, 안내라면 「설명」으로 바꿔 보세요.',
+        tip: '「현황 브리핑」 → 「현황 보고」'
+      },
+      {
+        id: 44,
+        category: '외래어 순화',
+        before: '디자인 수정본은 오늘 저녁에 업데이트하겠습니다.',
+        beforeHighlight: '업데이트하겠습니다',
+        after: '디자인 수정본은 오늘 저녁에 반영하겠습니다.',
+        afterHighlight: '반영하겠습니다',
+        rule: '「업데이트(update)」 → 「반영하다 / 갱신하다」',
+        reason: '수정한 내용을 고칠 때는 「반영하다」, 최신화할 때는 「갱신하다」가 정확합니다.',
+        tip: '「진행 상황 업데이트」 → 「진행 상황 공유」'
+      },
+      {
+        id: 45,
+        category: '외래어 순화',
+        before: '새 기능은 다음 달에 공식 론칭할 예정입니다.',
+        beforeHighlight: '론칭할',
+        after: '새 기능은 다음 달에 정식 출시할 예정입니다.',
+        afterHighlight: '출시할',
+        rule: '「론칭(launching)」 → 「출시 / 개시 / 선보이다」',
+        reason: '상품은 「출시」, 서비스는 「개시」, 새 브랜드는 「출범」으로 쓰면 의미가 선명합니다.',
+        tip: '「신제품 론칭」 → 「신제품 출시」'
+      },
+
+      /* ── 비즈니스·공문서 (46~60) ── */
+      {
+        id: 46,
+        category: '비즈니스·공문서',
+        before: '문의하신 건 관련하여 아래와 같이 안내드립니다.',
+        beforeHighlight: '건 관련하여',
+        after: '문의하신 내용과 관련해 아래와 같이 안내드립니다.',
+        afterHighlight: '내용과 관련해',
+        rule: '「~건 관련하여」 → 「~내용과 관련해」',
+        reason: '「건(件)」을 줄이고 조사 「과/와」를 살리면 딱딱한 공문서 투가 부드러워집니다.',
+        tip: '「문의하신 사항에 대해」도 자연스럽습니다.'
+      },
+      {
+        id: 47,
+        category: '비즈니스·공문서',
+        before: '부장님, 오늘 하루도 수고하셨습니다.',
+        beforeHighlight: '수고하셨습니다',
+        after: '부장님, 오늘 하루도 고생 많으셨습니다.',
+        afterHighlight: '고생 많으셨습니다',
+        rule: '윗사람에게 「수고하셨습니다」 피하기',
+        reason: '「수고하다」는 본래 윗사람이 아랫사람을 격려할 때 쓰는 말입니다. 「고생 많으셨습니다」, 「애쓰셨습니다」가 알맞습니다.',
+        tip: '「감사합니다」로 깔끔하게 맺는 것도 좋은 방법입니다.'
+      },
+      {
+        id: 48,
+        category: '비즈니스·공문서',
+        before: '변경된 일정표 참고 바랍니다.',
+        beforeHighlight: '참고 바랍니다',
+        after: '변경된 일정표를 확인해 주시기 바랍니다.',
+        afterHighlight: '확인해 주시기 바랍니다',
+        rule: '「참고 바랍니다」보다 정중한 맺음말',
+        reason: '「참고 바랍니다」는 다소 건조하고 지시적으로 들릴 수 있습니다. 「확인해 주세요」나 「참고해 주시면 감사하겠습니다」를 써 보세요.',
+        tip: '외부 고객 메일에는 「안내해 드립니다」가 안전합니다.'
+      },
+      {
+        id: 49,
+        category: '비즈니스·공문서',
+        before: '제안서 초안 검토 요청드립니다.',
+        beforeHighlight: '검토 요청드립니다',
+        after: '제안서 초안 검토를 부탁드립니다.',
+        afterHighlight: '검토를 부탁드립니다',
+        rule: '「요청드립니다」 → 「부탁드립니다」',
+        reason: '「요청」보다 「부탁」이 상대방의 협조를 구하는 온도가 따뜻합니다.',
+        tip: '공식 공문에는 「협조를 요청합니다」처럼 격식을 맞춥니다.'
+      },
+      {
+        id: 50,
+        category: '비즈니스·공문서',
+        before: '첨부파일 확인 부탁드립니다.',
+        beforeHighlight: '첨부파일 확인 부탁',
+        after: '첨부한 파일을 확인해 주시기 바랍니다.',
+        afterHighlight: '첨부한 파일을 확인해',
+        rule: '명사 나열식 문장 풀어 쓰기',
+        reason: '명사만 겹쳐 놓으면 급하고 무뚝뚝해 보입니다. 조사를 살려 문장으로 풀어 쓰세요.',
+        tip: '짧은 메신저라면 「첨부 파일 확인 부탁해요」로 부드럽게!'
+      },
+      {
+        id: 51,
+        category: '비즈니스·공문서',
+        before: '빠른 회신 바랍니다.',
+        beforeHighlight: '빠른 회신 바랍니다',
+        after: '금요일까지 회신해 주시면 감사하겠습니다.',
+        afterHighlight: '금요일까지 회신해 주시면 감사하겠습니다',
+        rule: '모호한 「빠른 회신」 대신 구체적 기한 제시',
+        reason: '「빠른」의 기준은 사람마다 다릅니다. 날짜와 시각을 분명히 적으면 서로 부담이 줄어듭니다.',
+        tip: '「가능한 한 빨리」 → 「오후 3시 전까지」'
+      },
+      {
+        id: 52,
+        category: '비즈니스·공문서',
+        before: '불편을 드려 죄송하다는 말씀을 드립니다.',
+        beforeHighlight: '죄송하다는 말씀을 드립니다',
+        after: '불편을 드려 죄송합니다.',
+        afterHighlight: '죄송합니다',
+        rule: '간접 사과 대신 직접 사과하기',
+        reason: '「~라는 말씀을 드립니다」로 한 번 에둘러 말하면 진심이 흐려집니다. 짧고 분명하게 사과하세요.',
+        tip: '「감사하다는 말씀」 → 「진심으로 감사합니다」'
+      },
+      {
+        id: 53,
+        category: '비즈니스·공문서',
+        before: '해당 자료는 금일 중으로 발송 예정입니다.',
+        beforeHighlight: '금일 중으로 발송 예정',
+        after: '해당 자료는 오늘 안으로 보내 드리겠습니다.',
+        afterHighlight: '오늘 안으로 보내 드리겠습니다',
+        rule: '「금일(今日)」·「명사형 끝맺음」 쉽게 바꾸기',
+        reason: '일상 업무 메일에서는 「금일→오늘」, 「익일→내일」, 「작일→어제」로 쓰는 편이 오해가 없습니다.',
+        tip: '「금일」과 「금주」를 헷갈리는 실수도 예방할 수 있습니다.'
+      },
+      {
+        id: 54,
+        category: '비즈니스·공문서',
+        before: '이상과 같이 보고드리오니 재가 바랍니다.',
+        beforeHighlight: '보고드리오니 재가',
+        after: '위와 같이 보고드립니다. 확인 후 승인 부탁드립니다.',
+        afterHighlight: '확인 후 승인 부탁드립니다',
+        rule: '지나친 옛 공문서 투 현대화하기',
+        reason: '현대 업무에서는 어려운 한자어 「재가(裁可)」 대신 「승인·검토」를 쓰면 명쾌합니다.',
+        tip: '「유첨」 → 「첨부」, 「송부」 → 「발송 / 보냄」'
+      },
+      {
+        id: 55,
+        category: '비즈니스·공문서',
+        before: '별첨 자료 확인 후 이상 유무 회신 요망.',
+        beforeHighlight: '회신 요망',
+        after: '첨부 자료를 확인하신 뒤 이상 여부를 알려 주세요.',
+        afterHighlight: '이상 여부를 알려 주세요',
+        rule: '「~요망」 같은 권위적 표현 피하기',
+        reason: '안내문·게시판이라면 몰라도 동료·거래처에 쓰는 「요망」은 지나치게 딱딱합니다.',
+        tip: '「참석 요망」 → 「참석해 주시기 바랍니다」'
+      },
+      {
+        id: 56,
+        category: '비즈니스·공문서',
+        before: '제가 미처 챙기지 못해 죄송합니다. 양해 부탁드립니다.',
+        beforeHighlight: '양해 부탁드립니다',
+        after: '미처 챙기지 못해 죄송합니다. 너그러이 이해해 주시기 바랍니다.',
+        afterHighlight: '너그러이 이해해 주시기 바랍니다',
+        rule: '「양해」의 습관적 남발 줄이기',
+        reason: '잘못한 상황에서도 매번 「양해」만 쓰면 형식적으로 보입니다. 구체적으로 사과하고 이해를 구하세요.',
+        tip: '「양해해 주세요」는 불가피한 사정을 알릴 때 가장 어울립니다.'
+      },
+      {
+        id: 57,
+        category: '비즈니스·공문서',
+        before: '회의 시간 변경에 따른 공지입니다.',
+        beforeHighlight: '변경에 따른 공지',
+        after: '회의 시간이 바뀌어 알려 드립니다.',
+        afterHighlight: '시간이 바뀌어 알려 드립니다',
+        rule: '「~에 따른」 명사형 문장 풀기',
+        reason: '공지 제목이 아니라 본문이라면 동사를 살려 적는 편이 훨씬 잘 읽힙니다.',
+        tip: '「우천에 따른 취소」 → 「비가 와서 취소합니다」'
+      },
+      {
+        id: 58,
+        category: '비즈니스·공문서',
+        before: '문의 사항이 있을 시 언제든지 연락 주세요.',
+        beforeHighlight: '있을 시',
+        after: '문의 사항이 있으시면 언제든지 연락 주세요.',
+        afterHighlight: '있으시면',
+        rule: '「~할 시」 → 「~하시면 / ~할 때」',
+        reason: '한자 「시(時)」를 조사처럼 붙인 「있을 시」는 어색한 공문서 투입니다.',
+        tip: '「필요 시」 → 「필요할 때 / 필요하면」'
+      },
+      {
+        id: 59,
+        category: '비즈니스·공문서',
+        before: '이 일은 저희 부서 소관이 아닌 것 같습니다.',
+        beforeHighlight: '소관이 아닌 것 같습니다',
+        after: '이 일은 담당 부서인 경영지원팀에 안내해 드리겠습니다.',
+        afterHighlight: '담당 부서인 경영지원팀에 안내해 드리겠습니다',
+        rule: '거절·이관 시 해결 방향 함께 제시',
+        reason: '단순히 「우리 일 아니다」라는 표현보다 담당 창구를 이어 주면 협업 신뢰가 크게 올라갑니다.',
+        tip: '안내할 곳이 불명확하면 「확인 후 다시 연락드리겠습니다」로 받으세요.'
+      },
+      {
+        id: 60,
+        category: '비즈니스·공문서',
+        before: '그럼 이만 줄이겠습니다. 좋은 하루 되세요.',
+        beforeHighlight: '좋은 하루 되세요',
+        after: '그럼 이만 줄이겠습니다. 평안한 하루 보내세요.',
+        afterHighlight: '평안한 하루 보내세요',
+        rule: '「좋은 하루 되세요」 → 「좋은 하루 보내세요」',
+        reason: '사람이 하루 자체가 될 수는 없습니다. 「보내세요」가 문법적으로도 맞고 뜻도 따뜻합니다.',
+        tip: '「행복한 주말 보내세요」, 「즐거운 연휴 보내세요」'
+      },
+
+      /* ── 어휘 뉘앙스 (61~75) ── */
+      {
+        id: 61,
+        category: '어휘 뉘앙스',
+        before: '저기 멀리 보이는 산을 손가락으로 가르켰다.',
+        beforeHighlight: '가르켰다',
+        after: '저기 멀리 보이는 산을 손가락으로 가리켰다.',
+        afterHighlight: '가리켰다',
+        rule: '가르치다 vs 가리키다',
+        reason: '지식이나 기술을 알려 주는 것은 「가르치다」, 방향이나 대상을 짚는 것은 「가리키다」입니다.',
+        tip: '「손가락(리)으로 가리키다」처럼 소리로 기억하면 쉽습니다.'
+      },
+      {
+        id: 62,
+        category: '어휘 뉘앙스',
+        before: '너와 나의 생각은 완전히 틀려.',
+        beforeHighlight: '틀려',
+        after: '너와 나의 생각은 완전히 달라.',
+        afterHighlight: '달라',
+        rule: '틀리다 vs 다르다',
+        reason: '맞고 그름을 따질 때는 「틀리다」, 같지 않음을 말할 때는 「다르다」를 씁니다.',
+        tip: '「취향이 다르다」, 「계산이 틀리다」'
+      },
+      {
+        id: 63,
+        category: '어휘 뉘앙스',
+        before: '카드 결재가 정상적으로 완료되었습니다.',
+        beforeHighlight: '결재가',
+        after: '카드 결제가 정상적으로 완료되었습니다.',
+        afterHighlight: '결제가',
+        rule: '결제(決濟) vs 결재(決裁)',
+        reason: '돈을 치러 거래를 끝내는 것은 「결제」, 윗사람이 안건을 허가하는 것은 「결재」입니다.',
+        tip: '「아이(ㅓ+ㅣ)로 결제」, 「어른(ㅏ+ㅣ)이 결재」'
+      },
+      {
+        id: 64,
+        category: '어휘 뉘앙스',
+        before: '올해부터 운동 시간을 두 배로 늘이기로 했다.',
+        beforeHighlight: '늘이기로',
+        after: '올해부터 운동 시간을 두 배로 늘리기로 했다.',
+        afterHighlight: '늘리기로',
+        rule: '늘이다 vs 늘리다',
+        reason: '고무줄처럼 길이를 잡아당겨 길게 하는 것은 「늘이다」, 양이나 시간·실력을 키우는 것은 「늘리다」입니다.',
+        tip: '「바짓단을 늘이다」, 「수출을 늘리다」'
+      },
+      {
+        id: 65,
+        category: '어휘 뉘앙스',
+        before: '예기치 못한 문제에 부딪쳤다.',
+        beforeHighlight: '부딪쳤다',
+        after: '예기치 못한 문제에 부딪혔다.',
+        afterHighlight: '부딪혔다',
+        rule: '부딪치다 vs 부딪히다',
+        reason: '직접 맞서 싸우거나 강하게 부딪는 능동은 「부딪치다」, 내 의도와 무관하게 당하는 피동은 「부딪히다」입니다.',
+        tip: '「벽에 부딪히다」, 「현실과 정면으로 부딪치다」'
+      },
+      {
+        id: 66,
+        category: '어휘 뉘앙스',
+        before: '책상 위에 공책을 반드시 놓아 두어라.',
+        beforeHighlight: '반드시',
+        after: '책상 위에 공책을 반듯이 놓아 두어라.',
+        afterHighlight: '반듯이',
+        rule: '반드시 vs 반듯이',
+        reason: '「꼭, 틀림없이」는 「반드시」, 「비뚤어지지 않고 똑바르게」는 「반듯이」입니다.',
+        tip: '「허리를 반듯이 펴다」, 「약속은 반드시 지키다」'
+      },
+      {
+        id: 67,
+        category: '어휘 뉘앙스',
+        before: '올해 합격률이 작년보다 높게 나왔다.',
+        beforeHighlight: '합격률이',
+        after: '올해 합격률이 작년보다 높게 나왔다.',
+        afterHighlight: '합격률(ㄱ 받침 → 률)',
+        rule: '율(率) vs 률(率) 구분법',
+        reason: '앞말이 모음이나 「ㄴ」 받침으로 끝나면 「율」, 그 외 받침이면 「률」을 씁니다.',
+        tip: '비율·백분율·할인율 / 합격률·출석률·경쟁률'
+      },
+      {
+        id: 68,
+        category: '어휘 뉘앙스',
+        before: '우리는 투명한 경영을 지양하고 있습니다.',
+        beforeHighlight: '지양하고',
+        after: '우리는 투명한 경영을 지향하고 있습니다.',
+        afterHighlight: '지향하고',
+        rule: '지양(止揚) vs 지향(志向)',
+        reason: '피하고 하지 않으려는 것은 「지양」, 어떤 목표로 나아가려는 것은 「지향」입니다.',
+        tip: '「과소비는 지양, 절약은 지향」'
+      },
+      {
+        id: 69,
+        category: '어휘 뉘앙스',
+        before: '오랜만에 친구를 만나 재미있게 놀다 왔어.',
+        beforeHighlight: '오랜만에',
+        after: '오랜만에 친구를 만나 재미있게 놀다 왔어.',
+        afterHighlight: '오랜만에(바른 표기)',
+        rule: '오랜만 vs 오래간만',
+        reason: '「오랜만」은 「오래간만」이 줄어든 말입니다. 「오렌만」으로 잘못 쓰기 쉬우니 주의하세요.',
+        tip: '「오랜」은 「오래된」의 뜻입니다.'
+      },
+      {
+        id: 70,
+        category: '어휘 뉘앙스',
+        before: '이 일은 며칠이 걸릴지 아직 모른다.',
+        beforeHighlight: '며칠',
+        after: '이 일은 며칠이 걸릴지 아직 모른다.',
+        afterHighlight: '며칠(바른 표기)',
+        rule: '몇 일(×) vs 며칠(○)',
+        reason: '「며칠」은 언제나 소리 나는 대로 「며칠」로만 씁니다. 「몇 월 며칠」도 마찬가지입니다.',
+        tip: '「몇 일」은 표준어에 없는 표기입니다.'
+      },
+      {
+        id: 71,
+        category: '어휘 뉘앙스',
+        before: '이 약은 두통을 낳게 해 준다.',
+        beforeHighlight: '낳게',
+        after: '이 약은 두통을 낫게 해 준다.',
+        afterHighlight: '낫게',
+        rule: '낫다 vs 낳다 vs 낮다',
+        reason: '병이 회복되거나 더 좋은 것은 「낫다」, 아기·결과를 내는 것은 「낳다」, 높이가 낮은 것은 「낮다」입니다.',
+        tip: '「감기가 낫다」, 「아기를 낳다」, 「기온이 낮다」'
+      },
+      {
+        id: 72,
+        category: '어휘 뉘앙스',
+        before: '나는 이 식당의 음식이 무난히 맛있다.',
+        beforeHighlight: '무난히',
+        after: '나는 이 식당의 음식이 무난하게 괜찮다.',
+        afterHighlight: '무난하게 괜찮다',
+        rule: '「무난하다」의 바른 뉘앙스',
+        reason: '「무난하다」는 흠잡을 데 없이 괜찮다는 뜻입니다. 「맛있다」처럼 강한 칭찬과는 어감이 살짝 어긋납니다.',
+        tip: '「특별하진 않지만 무난하다」처럼 써 보세요.'
+      },
+      {
+        id: 73,
+        category: '어휘 뉘앙스',
+        before: '그는 어찌할 바를 몰라 안절부절했다.',
+        beforeHighlight: '안절부절했다',
+        after: '그는 어찌할 바를 몰라 안절부절못했다.',
+        afterHighlight: '안절부절못했다',
+        rule: '안절부절하다(×) vs 안절부절못하다(○)',
+        reason: '초조해 어찌할 줄 모르는 상태는 「안절부절못하다」가 한 단어의 표준어입니다.',
+        tip: '「안절부절」 뒤에 꼭 「못하다」를 붙이세요.'
+      },
+      {
+        id: 74,
+        category: '어휘 뉘앙스',
+        before: '그 영화는 기대 이상으로 재미있어서 시간 가는 줄 몰랐다.',
+        beforeHighlight: '기대 이상으로',
+        after: '그 영화는 생각보다 훨씬 재미있어 시간 가는 줄 몰랐다.',
+        afterHighlight: '생각보다 훨씬',
+        rule: '「기대 이상」·「생각보다」의 미묘한 차이',
+        reason: '「기대 이상」은 원래 좋은 기대를 더 뛰어넘었을 때, 「생각보다」는 큰 기대 없이 봤을 때 자연스럽습니다.',
+        tip: '글의 분위기에 맞게 두 표현을 골라 써 보세요.'
+      },
+      {
+        id: 75,
+        category: '어휘 뉘앙스',
+        before: '이번 시험에서 간신히 과락을 면했다.',
+        beforeHighlight: '과락을 면했다',
+        after: '이번 시험에서 가까스로 과락을 면했다.',
+        afterHighlight: '가까스로',
+        rule: '간신히 vs 가까스로',
+        reason: '「간신히」는 어렵고 고되게, 「가까스로」는 겨우 시간이나 기준에 맞춰 해낸 뉘앙스가 강합니다.',
+        tip: '둘 다 가능하지만 상황에 따라 어감이 더 살아납니다.'
+      },
+
+      /* ── 존댓말·호칭 (76~90) ── */
+      {
+        id: 76,
+        category: '존댓말·호칭',
+        before: '손님, 주문하신 커피 나오셨습니다.',
+        beforeHighlight: '나오셨습니다',
+        after: '손님, 주문하신 커피 나왔습니다.',
+        afterHighlight: '나왔습니다',
+        rule: '사물 존칭 「나오셨습니다」 바로잡기',
+        reason: '높임의 대상은 사람이 아니라 커피(사물)가 아닙니다. 「나왔습니다」로 말해도 충분히 정중합니다.',
+        tip: '「준비되었습니다」도 깔끔한 표현입니다.'
+      },
+      {
+        id: 77,
+        category: '존댓말·호칭',
+        before: '이어서 대표님의 말씀 있으시겠습니다.',
+        beforeHighlight: '있으시겠습니다',
+        after: '이어서 대표님의 말씀이 있겠습니다.',
+        afterHighlight: '있겠습니다',
+        rule: '사물·추상 주어에 「있으시다」 쓰지 않기',
+        reason: '「말씀」의 유무를 높일 필요는 없습니다. 「있겠습니다」가 바른 높임법입니다.',
+        tip: '「사장님의 인사가 있겠습니다」'
+      },
+      {
+        id: 78,
+        category: '존댓말·호칭',
+        before: '주문하신 아메리카노십니다.',
+        beforeHighlight: '아메리카노십니다',
+        after: '주문하신 아메리카노입니다.',
+        afterHighlight: '아메리카노입니다',
+        rule: '음식·상품명에 「-십니다」 붙이지 않기',
+        reason: '음식을 높이면 어색한 과잉 높임이 됩니다. 「주문하신 아메리카노입니다」가 정확합니다.',
+        tip: '「결제 금액은 만 원입니다」'
+      },
+      {
+        id: 79,
+        category: '존댓말·호칭',
+        before: '죄송합니다. 지금 빈자리가 없으십니다.',
+        beforeHighlight: '없으십니다',
+        after: '죄송합니다. 지금 빈자리가 없습니다.',
+        afterHighlight: '없습니다',
+        rule: '「자리가 없으십니다」 → 「자리가 없습니다」',
+        reason: '「자리」는 사람이 아니므로 「없습니다」가 맞습니다. 앞뒤로 「죄송합니다」를 붙이면 충분히 공손합니다.',
+        tip: '「재고가 없습니다」, 「예약이 마감되었습니다」'
+      },
+      {
+        id: 80,
+        category: '존댓말·호칭',
+        before: '실례지만 성함이 어떻게 되세요?',
+        beforeHighlight: '어떻게 되세요?',
+        after: '실례지만 성함이 어떻게 되십니까?',
+        afterHighlight: '어떻게 되십니까?',
+        rule: '「성함」과 어울리는 자연스러운 물음',
+        reason: '「되세요」는 부드럽고 친근한 자리, 공식 안내에서는 「되십니까?」나 「성함을 여쭤봐도 될까요?」가 격식 있습니다.',
+        tip: '「성함을 알려 주시겠습니까?」도 아주 정중합니다.'
+      },
+      {
+        id: 81,
+        category: '존댓말·호칭',
+        before: '사장님, 전화가 오셨습니다.',
+        beforeHighlight: '오셨습니다',
+        after: '사장님, 전화가 왔습니다.',
+        afterHighlight: '왔습니다',
+        rule: '전화·택배 같은 사물에 「오시다」 쓰지 않기',
+        reason: '전화 자체가 높은 대상은 아닙니다. 상대방에게 「전화가 왔습니다」라고 전하면 됩니다.',
+        tip: '「김 과장님께서 전화하셨습니다」처럼 사람을 주어로 쓰면 「-시-」가 맞습니다.'
+      },
+      {
+        id: 82,
+        category: '존댓말·호칭',
+        before: '고객님, 할인 쿠폰이 만료되셨습니다.',
+        beforeHighlight: '만료되셨습니다',
+        after: '고객님, 할인 쿠폰이 만료되었습니다.',
+        afterHighlight: '만료되었습니다',
+        rule: '「쿠폰·포인트」는 높임 대상이 아님',
+        reason: '「만료되셨다」, 「적립되셨다」 대신 「만료되었습니다」, 「적립되었습니다」를 쓰세요.',
+        tip: '주어가 「쿠폰」인지 「고객님」인지 한 번만 확인하면 됩니다.'
+      },
+      {
+        id: 83,
+        category: '존댓말·호칭',
+        before: '이쪽은 제 아버지이세요.',
+        beforeHighlight: '제 아버지이세요',
+        after: '이쪽은 제 아버지십니다.',
+        afterHighlight: '제 아버지십니다',
+        rule: '가족 소개할 때의 자연스러운 높임',
+        reason: '「아버지이세요」보다 「아버지십니다」가 듣기에도 간결하고 단정합니다.',
+        tip: '「저희 어머니십니다」, 「제 형입니다」'
+      },
+      {
+        id: 84,
+        category: '존댓말·호칭',
+        before: '저의 말씀은 그런 뜻이 아니었습니다.',
+        beforeHighlight: '저의 말씀은',
+        after: '제 말은 그런 뜻이 아니었습니다.',
+        afterHighlight: '제 말은',
+        rule: '자기 말에 「말씀」을 높여 쓰지 않기',
+        reason: '「말씀」은 남의 말을 높이거나 자기 말을 아주 낮출 때 씁니다. 「제 말」이라고 하면 오해가 없습니다.',
+        tip: '「말씀드리다」는 듣는 이를 높이는 겸양어라 자연스럽습니다.'
+      },
+      {
+        id: 85,
+        category: '존댓말·호칭',
+        before: '김 과장님께서는 자리에 안 계세요.',
+        beforeHighlight: '김 과장님께서는',
+        after: '김 과장은 지금 자리에 없습니다.',
+        afterHighlight: '김 과장은 지금 자리에 없습니다',
+        rule: '압존법보다 현대식 외부 응대 기준',
+        reason: '외부 고객에게는 같은 회사 직원에게 「김 과장은 자리에 없습니다」처럼 낮추어 말하는 것이 표준 응대 예절입니다.',
+        tip: '사내에서는 「김 과장님, 지금 자리 비우셨습니다」가 자연스럽습니다.'
+      },
+      {
+        id: 86,
+        category: '존댓말·호칭',
+        before: '어머님, 식사 맛있게 먹으세요.',
+        beforeHighlight: '먹으세요',
+        after: '어머님, 식사 맛있게 드세요.',
+        afterHighlight: '드세요',
+        rule: '「먹다」의 높임말은 「드시다 / 잡수시다」',
+        reason: '「먹으세요」는 어른에게 쓰기에는 예의가 부족합니다. 「드세요」로 바꿔 말하세요.',
+        tip: '「자다→주무시다」, 「아프다→편찮으시다」'
+      },
+      {
+        id: 87,
+        category: '존댓말·호칭',
+        before: '선생님, 제가 하나만 물어봐도 될까요?',
+        beforeHighlight: '물어봐도',
+        after: '선생님, 제가 하나만 여쭤봐도 될까요?',
+        afterHighlight: '여쭤봐도',
+        rule: '「묻다」의 높임말은 「여쭙다」',
+        reason: '윗사람이나 손님에게 질문할 때는 「여쭤보다」, 「여쭙다」를 쓰면 한결 공손합니다.',
+        tip: '「확인차 여쭙습니다」'
+      },
+      {
+        id: 88,
+        category: '존댓말·호칭',
+        before: '사모님, 여기 앉아 계셔 주세요.',
+        beforeHighlight: '앉아 계셔 주세요',
+        after: '사모님, 이쪽에 앉아 계세요.',
+        afterHighlight: '이쪽에 앉아 계세요',
+        rule: '「계셔 주세요」 같은 중복 높임 피하기',
+        reason: '「계시다」와 「주세요」가 어색하게 겹쳤습니다. 「앉아 계세요」나 「잠시 대기해 주세요」로 간결히 말하세요.',
+        tip: '「잠시만 기다려 주세요」'
+      },
+      {
+        id: 89,
+        category: '존댓말·호칭',
+        before: '할머니께서는 귀가 매우 밝으십니다.',
+        beforeHighlight: '귀가 매우 밝으십니다',
+        after: '할머니께서는 귀가 매우 밝으십니다.',
+        afterHighlight: '간접 높임(바른 표현)',
+        rule: '신체 일부·소유물의 간접 높임',
+        reason: '높임 대상의 신체 일부(귀·눈·손)나 성격·건강은 「-시-」를 붙여 간접적으로 높이는 것이 맞습니다.',
+        tip: '「선생님께서는 키가 크십니다」'
+      },
+      {
+        id: 90,
+        category: '존댓말·호칭',
+        before: '고객님, 결제하시려면 여기 서명해 주시면 되십니다.',
+        beforeHighlight: '되십니다',
+        after: '고객님, 결제하시려면 여기에 서명해 주세요.',
+        afterHighlight: '서명해 주세요',
+        rule: '불필요한 「~시면 되십니다」 줄이기',
+        reason: '「되십니다」는 과잉 높임 표현으로 자주 지적됩니다. 「서명해 주세요」가 짧고 정확합니다.',
+        tip: '「이쪽으로 오시면 됩니다」'
+      }
+    ];
+
+    const TOTAL = DATASET.length;
+    const ITEM_MAP = new Map(DATASET.map(item => [item.id, item]));
+    const STORAGE_KEY = 'maeil_dadeumda_365_v1';
+
+    /* =========================================================
+     * 2. Date & LocalStorage State
+     * ========================================================= */
+    function getDateStr(offsetDays = 0) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function diffDays(fromStr, toStr) {
+      const a = new Date(fromStr + 'T12:00:00');
+      const b = new Date(toStr + 'T12:00:00');
+      return Math.round((b - a) / 86400000);
+    }
+
+    function defaultState() {
+      return {
+        learnedIds: [],
+        bookmarkedIds: [],
+        notes: {},
+        daily: {
+          date: getDateStr(0),
+          ids: [],
+          completedIds: [],
+          extraCount: 0
+        },
+        streak: {
+          count: 0,
+          lastCompletedDate: null
+        },
+        quizStats: {
+          correct: 0,
+          total: 0
+        },
+        dayOffset: 0
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          daily: { ...defaultState().daily, ...(parsed.daily || {}) },
+          streak: { ...defaultState().streak, ...(parsed.streak || {}) },
+          quizStats: { ...defaultState().quizStats, ...(parsed.quizStats || {}) }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // ignore quota errors
+      }
+    }
+
+    let state = loadState();
+    let activeTab = 'today';
+    let cardIdx = 0;
+    let revealedSet = new Set();
+    let compareMode = 'single'; // 'single' | 'side'
+
+    // Quiz state
+    let quiz = null;
+
+    // Archive state
+    let archiveQuery = '';
+    let archiveCat = '전체';
+    let archiveStatus = '전체';
+    let archivePage = 1;
+    const PAGE_SIZE = 12;
+    let expandedId = null;
+
+    function getEffectiveDate() {
+      return getDateStr(state.dayOffset);
+    }
+
+    function pickDailyBatch(dateStr, count = 3, excludeIds = []) {
+      const learned = new Set(state.learnedIds);
+      const exclude = new Set(excludeIds);
+      const pool = DATASET.filter(i => !learned.has(i.id) && !exclude.has(i.id));
+      if (pool.length === 0) return [];
+      // Deterministic starting offset using active date string
+      const hash = dateStr.split('').reduce((acc, ch) => acc * 31 + ch.charCodeAt(0), 7);
+      const start = Math.abs(hash) % pool.length;
+      const result = [];
+      for (let i = 0; i < Math.min(count, pool.length); i++) {
+        result.push(pool[(start + i) % pool.length].id);
+      }
+      return result;
+    }
+
+    function syncDaily() {
+      const today = getEffectiveDate();
+      if (state.daily.date !== today) {
+        // Check streak reset if skipped more than 1 day
+        if (state.streak.lastCompletedDate) {
+          const gap = diffDays(state.streak.lastCompletedDate, today);
+          if (gap > 1) state.streak.count = 0;
+        }
+        state.daily = {
+          date: today,
+          ids: pickDailyBatch(today, 3),
+          completedIds: [],
+          extraCount: 0
+        };
+        cardIdx = 0;
+        revealedSet.clear();
+        saveState();
+      } else if (state.daily.ids.length === 0 && state.learnedIds.length < TOTAL) {
+        state.daily.ids = pickDailyBatch(today, 3);
+        saveState();
+      }
+    }
+
+    function getCurrentBatchIds() {
+      const ids = state.daily.ids;
+      if (ids.length === 0) return [];
+      const rem = ids.length % 3;
+      const size = rem === 0 ? 3 : rem;
+      return ids.slice(ids.length - size);
+    }
+
+    /* =========================================================
+     * 3. Helpers
+     * ========================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightText(sentence, target, cls) {
+      if (!target || !sentence.includes(target)) return escapeHtml(sentence);
+      const idx = sentence.indexOf(target);
+      const pre = escapeHtml(sentence.slice(0, idx));
+      const mid = escapeHtml(target);
+      const post = escapeHtml(sentence.slice(idx + target.length));
+      return `${pre}<mark class="${cls}">${mid}</mark>${post}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function isLearned(id) {
+      return state.learnedIds.includes(id);
+    }
+
+    function isBookmarked(id) {
+      return state.bookmarkedIds.includes(id);
+    }
+
+    function toggleBookmark(id) {
+      if (isBookmarked(id)) {
+        state.bookmarkedIds = state.bookmarkedIds.filter(x => x !== id);
+        showToast('북마크를 해제했어요');
+      } else {
+        state.bookmarkedIds.unshift(id);
+        showToast('북마크에 저장했어요');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleLearned(id, autoNext = false) {
+      const already = isLearned(id);
+      if (already) {
+        state.learnedIds = state.learnedIds.filter(x => x !== id);
+        state.daily.completedIds = state.daily.completedIds.filter(x => x !== id);
+      } else {
+        state.learnedIds.push(id);
+        if (!state.daily.completedIds.includes(id)) {
+          state.daily.completedIds.push(id);
+        }
+        // Streak check
+        const batch = getCurrentBatchIds();
+        if (batch.length > 0 && batch.every(bid => isLearned(bid))) {
+          const today = getEffectiveDate();
+          if (state.streak.lastCompletedDate !== today) {
+            if (state.streak.lastCompletedDate && diffDays(state.streak.lastCompletedDate, today) === 1) {
+              state.streak.count += 1;
+            } else {
+              state.streak.count = Math.max(1, state.streak.count === 0 ? 1 : state.streak.count + 1);
+            }
+            state.streak.lastCompletedDate = today;
+          }
+        }
+      }
+
+      saveState();
+
+      if (autoNext && !already) {
+        const batch = getCurrentBatchIds();
+        const nextIdx = batch.findIndex((bid, i) => i > cardIdx && !isLearned(bid));
+        if (nextIdx !== -1) {
+          cardIdx = nextIdx;
+        } else {
+          const firstUn = batch.findIndex(bid => !isLearned(bid));
+          if (firstUn !== -1) cardIdx = firstUn;
+        }
+      }
+      renderAll();
+    }
+
+    function saveNote(id, val) {
+      if (val.trim()) state.notes[id] = val;
+      else delete state.notes[id];
+      saveState();
+    }
+
+    function loadExtraBatch() {
+      const extra = pickDailyBatch(getEffectiveDate() + '-extra-' + state.daily.extraCount, 3, state.daily.ids);
+      if (extra.length === 0) {
+        showToast('더 이상 남은 문장이 없어요');
+        return;
+      }
+      state.daily.ids = [...state.daily.ids, ...extra];
+      state.daily.extraCount += 1;
+      cardIdx = 0;
+      revealedSet.clear();
+      saveState();
+      renderAll();
+      showToast(`새 문장 ${extra.length}개를 더 불러왔어요`);
+    }
+
+    function updateHeader() {
+      document.getElementById('header-streak').textContent = `연속 ${state.streak.count}일`;
+      document.getElementById('header-progress').textContent = `${state.learnedIds.length} / ${TOTAL}`;
+      document.getElementById('app-footer').textContent = `매일 다듬다 365 · 총 ${TOTAL}문장 · by Mingi Labs`;
+    }
+
+    function renderAll() {
+      updateHeader();
+      if (activeTab === 'today') renderToday();
+      if (activeTab === 'quiz') renderQuiz();
+      if (activeTab === 'archive') renderArchive();
+    }
+
+    /* =========================================================
+     * 4. Tab 1: 오늘의 3문장
+     * ========================================================= */
+    function renderToday() {
+      const el = document.getElementById('panel-today');
+      const batch = getCurrentBatchIds();
+      const doneCount = batch.filter(id => isLearned(id)).length;
+
+      if (state.learnedIds.length >= TOTAL) {
+        el.innerHTML = `
+          <div class="card complete-card">
+            <div class="complete-icon">✓</div>
+            <h2 class="complete-title">모든 문장을 다듬었습니다!</h2>
+            <p class="complete-sub">${TOTAL}개의 우리말 다듬기 표현을 모두 마쳤어요.</p>
+            <div class="complete-actions">
+              <button class="btn-primary" onclick="switchTab('quiz')">10초 퀴즈 풀기</button>
+              <button class="btn-outline" onclick="switchTab('archive')">전체 사전 둘러보기</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (batch.length > 0 && doneCount === batch.length) {
+        const remaining = TOTAL - state.learnedIds.length;
+        el.innerHTML = `
+          <div class="card complete-card">
+            <div class="complete-icon">✓</div>
+            <h2 class="complete-title">오늘의 ${batch.length}문장을 모두 다듬었어요</h2>
+            <p class="complete-sub">${TOTAL}문장 중 ${state.learnedIds.length}개 완료 · 남은 문장 ${remaining}개</p>
+            <div class="summary-list">
+              ${batch.map(id => {
+                const it = ITEM_MAP.get(id);
+                return `
+                  <div class="summary-row">
+                    <div class="summary-rule">${escapeHtml(it.rule)}</div>
+                    <div class="summary-pair">
+                      <span class="archive-before">${escapeHtml(it.beforeHighlight)}</span>
+                      <span class="archive-arrow">→</span>
+                      <span class="archive-after">${escapeHtml(it.afterHighlight)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="complete-actions">
+              <button class="btn-primary" onclick="startQuizFromToday()">오늘 문장으로 퀴즈</button>
+              <button class="btn-outline" onclick="loadExtraBatch()">+ 3문장 더 다듬기</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (cardIdx >= batch.length) cardIdx = 0;
+      const item = ITEM_MAP.get(batch[cardIdx]);
+      const learned = isLearned(item.id);
+      const starred = isBookmarked(item.id);
+      const isRevealed = revealedSet.has(item.id) || compareMode === 'side';
+      const pct = batch.length ? Math.round((doneCount / batch.length) * 100) : 0;
+      const note = state.notes[item.id] || '';
+
+      el.innerHTML = `
+        <div class="session-meta">
+          <span>오늘의 다듬기 <strong>${cardIdx + 1} / ${batch.length}</strong> · 완료 ${doneCount}개</span>
+          <div class="mode-switch" role="group" aria-label="비교 보기 방식">
+            <button class="${compareMode === 'single' ? 'active' : ''}" onclick="setCompareMode('single')">비교 가리기</button>
+            <button class="${compareMode === 'side' ? 'active' : ''}" onclick="setCompareMode('side')">나란히 보기</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+
+        <div class="dot-nav" aria-label="문장 이동">
+          ${batch.map((bid, i) => `
+            <button
+              class="dot-btn ${isLearned(bid) ? 'done' : ''} ${i === cardIdx ? 'current' : ''}"
+              aria-label="${i + 1}번째 문장"
+              onclick="goCard(${i})"
+            ></button>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-badges">
+              <span class="cat-badge">${escapeHtml(item.category)}</span>
+              <span class="id-badge">#${String(item.id).padStart(2, '0')}</span>
+            </div>
+            <button class="star-btn ${starred ? 'active' : ''}" aria-label="북마크" onclick="toggleBookmark(${item.id})">
+              ${starred ? '★' : '☆'}
+            </button>
+          </div>
+
+          <div class="compare-grid ${compareMode === 'side' ? 'side-by-side' : ''}">
+            <div class="sentence-box before">
+              <span class="box-label">BEFORE · 다듬기 전</span>
+              <p class="sentence-text">${highlightText(item.before, item.beforeHighlight, 'hl-before')}</p>
+            </div>
+
+            ${isRevealed ? `
+              <div class="sentence-box after">
+                <span class="box-label">AFTER · 다듬은 뒤</span>
+                <p class="sentence-text">${highlightText(item.after, item.afterHighlight, 'hl-after')}</p>
+              </div>
+            ` : ''}
+          </div>
+
+          ${!isRevealed ? `
+            <button class="reveal-btn" onclick="revealCard(${item.id})">
+              어떻게 다듬을까요? (클릭해서 비교)
+            </button>
+          ` : `
+            <div class="explain-block">
+              <p class="explain-rule">핵심 규칙 · ${escapeHtml(item.rule)}</p>
+              <p class="explain-reason">${escapeHtml(item.reason)}</p>
+              ${item.tip ? `<p class="explain-tip">참고 · ${escapeHtml(item.tip)}</p>` : ''}
+            </div>
+          `}
+
+          <div class="memo-wrap">
+            <label class="memo-label" for="memo-${item.id}">나만의 메모</label>
+            <input
+              id="memo-${item.id}"
+              type="text"
+              class="memo-input"
+              placeholder="기억해 두고 싶은 쓰임새나 예문을 가볍게 적어 보세요"
+              value="${escapeHtml(note)}"
+              oninput="saveNote(${item.id}, this.value)"
+            />
+          </div>
+
+          <div class="card-footer">
+            <button class="btn-text" ${cardIdx === 0 ? 'disabled' : ''} onclick="goCard(${cardIdx - 1})">이전</button>
+            <button class="btn-primary ${learned ? 'done' : ''}" onclick="toggleLearned(${item.id}, true)">
+              ${learned ? '다듬기 완료 ✓' : '다듬기 완료'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setCompareMode(mode) {
+      compareMode = mode;
+      renderToday();
+    }
+
+    function revealCard(id) {
+      revealedSet.add(id);
+      renderToday();
+    }
+
+    function goCard(idx) {
+      const batch = getCurrentBatchIds();
+      if (idx >= 0 && idx < batch.length) {
+        cardIdx = idx;
+        renderToday();
+      }
+    }
+
+    /* =========================================================
+     * 5. Tab 2: 10초 퀴즈
+     * ========================================================= */
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuiz(priorityIds = null, isPreview = false) {
+      let pool = [];
+      if (priorityIds && priorityIds.length > 0) {
+        pool = priorityIds.map(id => ITEM_MAP.get(id)).filter(Boolean);
+      } else if (isPreview) {
+        pool = shuffle(DATASET).slice(0, 5);
+      } else {
+        const recent = state.learnedIds.slice(-10).reverse().map(id => ITEM_MAP.get(id)).filter(Boolean);
+        pool = shuffle(recent).slice(0, 5);
+      }
+
+      const questions = pool.map(item => {
+        // 1 natural polished answer + 2 awkward sentences (item.before + another item's before)
+        const otherBefore = shuffle(
+          DATASET.filter(d => d.id !== item.id && d.before !== item.after && d.before !== item.before)
+        )[0].before;
+
+        const options = shuffle([
+          { text: item.after, isCorrect: true },
+          { text: item.before, isCorrect: false },
+          { text: otherBefore, isCorrect: false }
+        ]);
+
+        return { item, options };
+      });
+
+      return {
+        isPreview,
+        questions,
+        idx: 0,
+        score: 0,
+        selectedIdx: null
+      };
+    }
+
+    function startQuizFromToday() {
+      quiz = buildQuiz(getCurrentBatchIds(), false);
+      switchTab('quiz');
+    }
+
+    function startPreviewQuiz() {
+      quiz = buildQuiz(null, true);
+      renderQuiz();
+    }
+
+    function restartQuiz() {
+      quiz = state.learnedIds.length >= 3 ? buildQuiz(null, false) : buildQuiz(null, true);
+      renderQuiz();
+    }
+
+    function pickQuizOption(optIdx) {
+      if (!quiz || quiz.selectedIdx !== null) return;
+      quiz.selectedIdx = optIdx;
+      const q = quiz.questions[quiz.idx];
+      const ok = q.options[optIdx].isCorrect;
+      state.quizStats.total += 1;
+      if (ok) {
+        quiz.score += 1;
+        state.quizStats.correct += 1;
+      }
+      saveState();
+      renderQuiz();
+    }
+
+    function nextQuiz() {
+      if (!quiz) return;
+      quiz.idx += 1;
+      quiz.selectedIdx = null;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const el = document.getElementById('panel-quiz');
+      const acc = state.quizStats.total > 0
+        ? Math.round((state.quizStats.correct / state.quizStats.total) * 100)
+        : 0;
+
+      if (!quiz && state.learnedIds.length < 3) {
+        el.innerHTML = `
+          <div class="card complete-card">
+            <h2 class="complete-title" style="font-size:19px;">3문장 이상 다듬으면<br />맞춤 복습 퀴즈가 열려요</h2>
+            <p class="complete-sub">현재 ${state.learnedIds.length}문장을 학습했어요. 먼저 체험 퀴즈를 풀어볼 수도 있습니다.</p>
+            <div class="complete-actions">
+              <button class="btn-primary" onclick="switchTab('today')">오늘의 3문장으로</button>
+              <button class="btn-outline" onclick="startPreviewQuiz()">체험 퀴즈 (랜덤 5문제)</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (!quiz) {
+        quiz = buildQuiz(null, false);
+      }
+
+      if (quiz.idx >= quiz.questions.length) {
+        el.innerHTML = `
+          <div class="card complete-card">
+            <div class="complete-icon">✓</div>
+            <h2 class="complete-title">${quiz.questions.length}문제 중 ${quiz.score}문제를 맞혔어요</h2>
+            <p class="complete-sub">누적 정답률 ${acc}% (${state.quizStats.correct} / ${state.quizStats.total})</p>
+            <div class="complete-actions">
+              <button class="btn-primary" onclick="restartQuiz()">다시 풀기</button>
+              <button class="btn-outline" onclick="switchTab('today')">오늘의 3문장으로</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quiz.questions[quiz.idx];
+      const answered = quiz.selectedIdx !== null;
+      const isOk = answered && q.options[quiz.selectedIdx].isCorrect;
+
+      el.innerHTML = `
+        <div class="quiz-top">
+          <span>${quiz.isPreview ? '체험 퀴즈 · 랜덤' : '복습 퀴즈 · 최근 학습 문장'}</span>
+          <span>${quiz.idx + 1} / ${quiz.questions.length} · 누적 정답률 ${acc}%</span>
+        </div>
+
+        <div class="card">
+          <div class="card-badges" style="margin-bottom:14px;">
+            <span class="cat-badge">${escapeHtml(q.item.category)}</span>
+            <span class="id-badge">#${String(q.item.id).padStart(2, '0')}</span>
+          </div>
+          <h3 class="quiz-prompt">가장 자연스러운 우리말 문장을 골라 보세요</h3>
+          <p class="quiz-sub">번역투, 중복, 어색한 높임을 살피며 읽어 보세요.</p>
+
+          <div class="quiz-options">
+            ${q.options.map((opt, i) => {
+              let cls = 'quiz-opt';
+              if (answered) {
+                if (opt.isCorrect) cls += ' correct';
+                else if (i === quiz.selectedIdx) cls += ' wrong';
+              }
+              return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="pickQuizOption(${i})">${escapeHtml(opt.text)}</button>`;
+            }).join('')}
+          </div>
+
+          ${answered ? `
+            <div class="quiz-feedback">
+              <div class="quiz-feedback-head ${isOk ? 'ok' : 'no'}">
+                <span>${isOk ? '정확해요!' : '아쉬워요, 다시 살펴볼까요?'}</span>
+                <span style="font-size:12px; font-weight:600; color:var(--indigo);">${escapeHtml(q.item.rule)}</span>
+              </div>
+              <p style="margin:0 0 12px; font-size:13px; color:var(--ink); line-height:1.55;">${escapeHtml(q.item.reason)}</p>
+              <div style="text-align:right;">
+                <button class="btn-primary" onclick="nextQuiz()">
+                  ${quiz.idx + 1 >= quiz.questions.length ? '결과 보기' : '다음 문제'}
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* =========================================================
+     * 6. Tab 3: 전체 사전
+     * ========================================================= */
+    function renderArchiveFilters() {
+      const catEl = document.getElementById('archive-cat-filters');
+      const statusEl = document.getElementById('archive-status-filters');
+
+      catEl.innerHTML = ['전체', ...CATEGORIES].map(c => `
+        <button class="filter-pill ${archiveCat === c ? 'active' : ''}" onclick="setArchiveCat('${c}')">${escapeHtml(c)}</button>
+      `).join('');
+
+      statusEl.innerHTML = ['전체', '학습 완료', '미학습', '북마크'].map(s => `
+        <button class="filter-pill status ${archiveStatus === s ? 'active' : ''}" onclick="setArchiveStatus('${s}')">${escapeHtml(s)}</button>
+      `).join('');
+    }
+
+    function setArchiveCat(c) {
+      archiveCat = c;
+      archivePage = 1;
+      expandedId = null;
+      renderArchive();
+    }
+
+    function setArchiveStatus(s) {
+      archiveStatus = s;
+      archivePage = 1;
+      expandedId = null;
+      renderArchive();
+    }
+
+    function renderArchive() {
+      renderArchiveFilters();
+
+      const q = archiveQuery.trim().toLowerCase().replace(/^#/, '');
+      const filtered = DATASET.filter(it => {
+        if (archiveCat !== '전체' && it.category !== archiveCat) return false;
+        if (archiveStatus === '학습 완료' && !isLearned(it.id)) return false;
+        if (archiveStatus === '미학습' && isLearned(it.id)) return false;
+        if (archiveStatus === '북마크' && !isBookmarked(it.id)) return false;
+
+        if (!q) return true;
+        return (
+          it.before.toLowerCase().includes(q) ||
+          it.after.toLowerCase().includes(q) ||
+          it.rule.toLowerCase().includes(q) ||
+          it.reason.toLowerCase().includes(q) ||
+          String(it.id).padStart(2, '0').includes(q)
+        );
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (archivePage > totalPages) archivePage = totalPages;
+      const start = (archivePage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+      const listEl = document.getElementById('archive-list');
+      if (pageItems.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">조건에 맞는 문장이 없어요.</div>`;
+        document.getElementById('archive-pagination').innerHTML = '';
+        return;
+      }
+
+      listEl.innerHTML = `
+        <div class="archive-grid">
+          ${pageItems.map(it => {
+            const learned = isLearned(it.id);
+            const starred = isBookmarked(it.id);
+            const open = expandedId === it.id;
+            const note = state.notes[it.id] || '';
+            return `
+              <div class="archive-card ${learned ? 'learned' : ''}">
+                <div class="archive-head" onclick="toggleExpand(${it.id})">
+                  <div class="archive-main">
+                    <div class="archive-meta">
+                      <span class="id-badge">#${String(it.id).padStart(2, '0')}</span>
+                      <span class="cat-badge">${escapeHtml(it.category)}</span>
+                      ${learned ? `<span style="font-size:11px; font-weight:700; color:var(--sage);">완료</span>` : ''}
+                    </div>
+                    <div class="archive-preview">
+                      <span class="archive-before">${escapeHtml(it.beforeHighlight)}</span>
+                      <span class="archive-arrow">→</span>
+                      <span class="archive-after">${escapeHtml(it.afterHighlight)}</span>
+                    </div>
+                    <div class="archive-rule-line">${escapeHtml(it.rule)}</div>
+                  </div>
+                  <div class="archive-actions" onclick="event.stopPropagation()">
+                    <button class="star-btn ${starred ? 'active' : ''}" style="width:30px; height:30px; font-size:16px;" aria-label="북마크" onclick="toggleBookmark(${it.id})">
+                      ${starred ? '★' : '☆'}
+                    </button>
+                  </div>
+                </div>
+                <div class="archive-body ${open ? 'open' : ''}">
+                  <p style="margin:0 0 6px; font-size:13px; color:var(--ink-muted);">
+                    <strong style="color:var(--terra);">전</strong> ${escapeHtml(it.before)}
+                  </p>
+                  <p style="margin:0 0 10px; font-size:13px; color:var(--ink);">
+                    <strong style="color:var(--sage);">후</strong> ${escapeHtml(it.after)}
+                  </p>
+                  <p style="margin:0 0 10px; font-size:13px; line-height:1.55; color:var(--ink-muted);">${escapeHtml(it.reason)}</p>
+                  <input
+                    type="text"
+                    class="memo-input"
+                    placeholder="나만의 메모"
+                    value="${escapeHtml(note)}"
+                    oninput="saveNote(${it.id}, this.value)"
+                  />
+                  <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+                    <button class="mini-btn ${learned ? 'active' : ''}" onclick="toggleLearned(${it.id}, false)">
+                      ${learned ? '학습 완료 ✓' : '학습 완료로 표시'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('archive-pagination').innerHTML = `
+        <button class="btn-text" ${archivePage <= 1 ? 'disabled' : ''} onclick="moveArchivePage(-1)">이전</button>
+        <span>${archivePage} / ${totalPages} 페이지 · 총 ${filtered.length}개</span>
+        <button class="btn-text" ${archivePage >= totalPages ? 'disabled' : ''} onclick="moveArchivePage(1)">다음</button>
+      `;
+    }
+
+    function toggleExpand(id) {
+      expandedId = expandedId === id ? null : id;
+      renderArchive();
+    }
+
+    function moveArchivePage(delta) {
+      archivePage += delta;
+      expandedId = null;
+      renderArchive();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================
+     * 7. Navigation & Modals
+     * ========================================================= */
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.querySelectorAll('.panel').forEach(p => {
+        p.classList.toggle('active', p.id === `panel-${tab}`);
+      });
+      renderAll();
+    }
+
+    function openSettings() {
+      const acc = state.quizStats.total > 0
+        ? Math.round((state.quizStats.correct / state.quizStats.total) * 100)
+        : 0;
+      document.getElementById('modal-streak').textContent = `${state.streak.count}일`;
+      document.getElementById('modal-quiz-acc').textContent = `${acc}%`;
+      document.getElementById('modal-date-info').textContent =
+        `기준일: ${getEffectiveDate()}${state.dayOffset > 0 ? ` (테스트 +${state.dayOffset}일)` : ''}`;
+      document.getElementById('settings-modal').classList.add('open');
+    }
+
+    function closeSettings() {
+      document.getElementById('settings-modal').classList.remove('open');
+    }
+
+    // Event Bindings
+    document.getElementById('brand-btn').addEventListener('click', () => switchTab('today'));
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('archive-search').addEventListener('input', e => {
+      archiveQuery = e.target.value;
+      archivePage = 1;
+      expandedId = null;
+      renderArchive();
+    });
+
+    document.getElementById('open-settings-btn').addEventListener('click', openSettings);
+    document.getElementById('btn-settings-close').addEventListener('click', closeSettings);
+    document.getElementById('settings-modal').addEventListener('click', e => {
+      if (e.target.id === 'settings-modal') closeSettings();
+    });
+
+    document.getElementById('btn-next-day').addEventListener('click', () => {
+      state.dayOffset += 1;
+      syncDaily();
+      quiz = null;
+      closeSettings();
+      switchTab('today');
+      showToast(`내일(${getEffectiveDate()})로 이동했어요`);
+    });
+
+    document.getElementById('btn-reset-open').addEventListener('click', () => {
+      closeSettings();
+      document.getElementById('reset-modal').classList.add('open');
+    });
+
+    document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.remove('open');
+    });
+
+    document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      syncDaily();
+      cardIdx = 0;
+      revealedSet.clear();
+      quiz = null;
+      expandedId = null;
+      document.getElementById('reset-modal').classList.remove('open');
+      switchTab('today');
+      showToast('모든 기록을 초기화했어요');
+    });
+
+    // Init
+    syncDaily();
+    renderAll();
+  </script>
+</body>
+</html>
